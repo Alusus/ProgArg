@@ -173,18 +173,24 @@ explain from program inputs, while the second version accepts an explicit comman
 ### parse
 
 ```
+function parse(count: Int, args: ...[CharsPtr, 1])
 function parse(argStartIndex: Int)
 function parse(cmdDef: SrdRef[CmdDef], argStartIndex: Int): Int
 ```
 
 Parses command-line arguments starting from the specified index and invokes the appropriate processing functions.
 
-The first version uses the main command definition (`ProgArg.cmdDef`), while the second version accepts an explicit command definition and returns the argument index at which parsing stopped.
+The first version determines the start index automatically: it takes a list of possible program names (or script file names) and searches `Process.args` for the first argument matching any of them. Parsing then starts at the argument right after the match, using the main command definition (`ProgArg.cmdDef`). This is useful when the start index differs between precompiled and interpreted execution. If none of the given names is found, the program exits with an error.
 
-The first version assumes all arguments will be consumed and exits the program with an error if any unknown arguments remain, i.e if the return value isn't at the end of the `Process.args` array.
+The second version takes the start index explicitly and uses the main command definition (`ProgArg.cmdDef`), while the third version accepts an explicit command definition and returns the argument index at which parsing stopped.
+
+The first and second versions assume all arguments will be consumed and exit the program with an error if any unknown arguments remain, i.e if the parsing doesn't reach the end of the `Process.args` array.
+
+* `count`: The number of names passed in `args`.
+* `args`: The names (`CharsPtr`) to look for in `Process.args`, e.g. the program name or script file name.
 
 * `argStartIndex`: The index of the first argument in the program's input (excluding the program name). Typically `1` for precompiled programs, but `2` for interpreted execution since in the case of interpretation the first argument in `Process.args` will be `alusus`.
-* `cmdDef`: The command definition to start parsing from. The first version defaults to the main command definition.
+* `cmdDef`: The command definition to start parsing from. If omitted, the main command definition is used.
 
 ## Example
 
@@ -205,6 +211,9 @@ ProgArg.cmdDef = ProgArg.CmdDef().{
     };
 }
 ProgArg.parse(2);
+
+// Alternatively, let the start index be detected from the script/program name:
+// ProgArg.parse({ "example.alusus", "example" });
 ```
 
 ## Error Handling

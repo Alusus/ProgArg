@@ -191,6 +191,24 @@ module ProgArg {
 
     // Parsing Functions
 
+    function parse(count: Int, args: ...[CharsPtr, 1]) {
+        def argsArray: Array[CharsPtr];
+        while count-- > 0 argsArray.add(args~next_arg[CharsPtr]);
+
+        def i: Int;
+        for i = 0, i < Process.argCount, ++i {
+            def j: Int;
+            for j = 0, j < argsArray.getLength(), ++j {
+                if String.isEqual(Process.args~cnt(i), argsArray(j)) {
+                    parse(i + 1);
+                    return;
+                }
+            }
+        }
+
+        System.fail(1, "Args parsing starting index could not be determined");
+    }
+
     function parse(argStartIndex: Int) {
         if cmdDef.isNull() return;
 
