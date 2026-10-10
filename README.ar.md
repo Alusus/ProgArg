@@ -21,14 +21,14 @@
 
 ```
 اشمل "مـحا"؛
-مـحا.اشمل_ملف("Alusus/ProgArg"، "بـروجارج.أسس")؛
+مـحا.اشمل_حزمة("Alusus/ProgArg@0.3"، "بـروجارج.أسس")؛
 ```
 
 <div dir=ltr>
 
 ```
 import "Apm";
-Apm.importFile("Alusus/ProgArg");
+Apm.importPackage("Alusus/ProgArg@0.3");
 ```
 
 </div>
@@ -367,7 +367,7 @@ function parse(cmdDef: SrdRef[CmdDef], argStartIndex: Int): Int;
 
 ```
 اشمل "مـحا"؛
-مـحا.اشمل_ملف("Alusus/ProgArg"، "بـروجارج.أسس")؛
+مـحا.اشمل_حزمة("Alusus/ProgArg@0.3"، "بـروجارج.أسس")؛
 
 بـروجارج.هيئ()؛
 بـروجارج.تعريف_الأمر = بـروجارج.تـعريف_الأمر().{
@@ -391,7 +391,7 @@ function parse(cmdDef: SrdRef[CmdDef], argStartIndex: Int): Int;
 
 ```
 import "Apm";
-Apm.importFile("Alusus/ProgArg");
+Apm.importPackage("Alusus/ProgArg@0.3");
 
 ProgArg.initialize();
 ProgArg.cmdDef = ProgArg.CmdDef().{

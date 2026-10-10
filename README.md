@@ -21,7 +21,7 @@ command structures, options, and arguments, as well as built-in localization.
 
 ```
 import "Apm";
-Apm.importFile("Alusus/ProgArg");
+Apm.importPackage("Alusus/ProgArg@0.3");
 ```
 
 Once the library is added to the project, its definitions will be available under the `ProgArg` module.
@@ -196,7 +196,7 @@ The first and second versions assume all arguments will be consumed and exit the
 
 ```
 import "Apm";
-Apm.importFile("Alusus/ProgArg");
+Apm.importPackage("Alusus/ProgArg@0.3");
 
 ProgArg.initialize();
 ProgArg.cmdDef = ProgArg.CmdDef().{
