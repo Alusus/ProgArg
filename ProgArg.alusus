@@ -25,7 +25,7 @@ import "Srl/refs";
 import "Srl/Fs";
 import "closure";
 import "Apm";
-Apm.importPackage("Alusus/I18n@0.4");
+Apm.importPackage("Alusus/I18n@1.0");
 
 module ProgArg {
     use Srl;
@@ -37,26 +37,26 @@ module ProgArg {
         def description: String;
         def options: Map[String, String];
         def args: Map[String, String];
-        def numRequiredArgs: Int = -1;
-        def subCmds: Array[SrdRef[CmdDef]];
+        var numRequiredArgs: Int = -1;
+        var subCmds: Array[SRef[CmdDef]];
         def callback: closure(options: Map[String, String], args: Array[String]);
         def startCallback: closure(options: Map[String, String], args: Array[String]);
         def endCallback: closure(options: Map[String, String], args: Array[String]);
         
-        handler this_type(): SrdRef[CmdDef] {
-            return SrdRef[CmdDef].construct();
+        handler this_type(): SRef[CmdDef] {
+            return SRef[CmdDef].construct();
         }
 
-        handler this.findSubCmd(kwd: CharsPtr): SrdRef[CmdDef] {
+        handler this.findSubCmd(kwd: CharsPtr): SRef[CmdDef] {
             def i: Int;
-            for i = 0, i < this.subCmd.getLength(), ++i {
-                if this.subCmd(i).kwd == kwd return this.subCmd(i);
+            for i = 0, i < this.subCmds.getLength(), ++i {
+                if this.subCmds(i).kwd == kwd return this.subCmds(i);
             }
-            return SrdRef[CmdDef]();
+            return SRef[CmdDef]();
         }
     }
 
-    def cmdDef: SrdRef[CmdDef];
+    var cmdDef: SRef[CmdDef];
     def i18nOut: I18n.Dictionary;
     def i18nIn: I18n.Dictionary;
 
@@ -83,7 +83,7 @@ module ProgArg {
     }
 
     function initialize(lang: String, localizationsPath: String) {
-        def poContent: String = Fs.readFile(localizationsPath + lang + ".po");
+        var poContent: String = Fs.readFile(localizationsPath + lang + ".po");
         if poContent != "" i18nOut.add(poContent);
         poContent = Fs.readFile(localizationsPath + lang + "_in.po");
         if poContent != "" i18nIn.add(poContent);
@@ -96,7 +96,7 @@ module ProgArg {
     // Help Printing Functions
 
     function printHelp(argStartIndex: Int) {
-        def cmd: SrdRef[CmdDef] = cmdDef;
+        var cmd: SRef[CmdDef] = cmdDef;
         def i: Int;
         for i = argStartIndex, i < Process.argCount - 1, ++i {
             cmd = findSubCommand(cmd, i18nIn(Process.args~cnt(i)));
@@ -112,7 +112,7 @@ module ProgArg {
         printHelp(cmd, 0);
     }
 
-    function printHelp(cmdDef: SrdRef[CmdDef], tabs: Int) {
+    function printHelp(cmdDef: SRef[CmdDef], tabs: Int) {
         indent(2 * tabs);
         if cmdDef.kwd != "" Console.print(getLocalizedKwd(cmdDef.kwd));
         if cmdDef.options.getLength() > 0 {
@@ -174,7 +174,7 @@ module ProgArg {
     }
 
     function printAtColumn(str: String, columns: Int) {
-        def lines: Array[String] = str.split("\n");
+        var lines: Array[String] = str.split("\n");
         def i: Int;
         for i = 0, i < lines.getLength(), ++i {
             if i != 0 indent(columns);
@@ -184,7 +184,7 @@ module ProgArg {
     }
 
     function getLocalizedKwd(kwd: String): String {
-        def lKwd: String = i18nOut(kwd);
+        var lKwd: String = i18nOut(kwd);
         if lKwd == kwd return kwd
         else return lKwd + "|" + kwd;
     }
@@ -213,29 +213,29 @@ module ProgArg {
         if cmdDef.isNull() return;
 
         // Check if help is requested.
-        def localizedLastArg: String = i18nIn(Process.args~cnt(Process.argCount - 1));
+        var localizedLastArg: String = i18nIn(Process.args~cnt(Process.argCount - 1));
         if String.compare(localizedLastArg, "--help") == 0 or String.compare(localizedLastArg, "-h") == 0 {
             printHelp(argStartIndex);
             return;
         }
 
         // Run the commands.
-        def i: Int = parse(cmdDef, argStartIndex);
+        var i: Int = parse(cmdDef, argStartIndex);
         if i < Process.argCount {
             System.fail(1, String.format(i18nOut("Invalid argument: %s"), Process.args~cnt(i)));
         }
     }
 
-    function parse(cmdDef: SrdRef[CmdDef], argStartIndex: Int): Int {
+    function parse(cmdDef: SRef[CmdDef], argStartIndex: Int): Int {
         def options: Map[String, String];
         def args: Array[String];
-        def subCmdDef: SrdRef[CmdDef];
+        var subCmdDef: SRef[CmdDef];
         def i: Int;
         for i = argStartIndex, i < Process.argCount, ++i {
             // Compare against options.
             if String.compare(Process.args~cnt(i), "--", 2) == 0 {
-                def option: Array[String] = String(Process.args~cnt(i) + 2).split("=");
-                def optionKwd: String = i18nIn(option(0));
+                var option: Array[String] = String(Process.args~cnt(i) + 2).split("=");
+                var optionKwd: String = i18nIn(option(0));
                 if cmdDef.options(optionKwd) != "" {
                     options(optionKwd) = option(1);
                     continue;
@@ -260,7 +260,7 @@ module ProgArg {
             }
         }
         // Error if required arguments are missing.
-        def numRequiredArgs: Int = cmdDef.numRequiredArgs;
+        var numRequiredArgs: Int = cmdDef.numRequiredArgs;
         if numRequiredArgs < 0 numRequiredArgs = cmdDef.args.getLength();
         if args.getLength() < numRequiredArgs {
             if cmdDef.kwd != "" {
@@ -293,13 +293,13 @@ module ProgArg {
 
     // Helper Functions
 
-    function findSubCommand(cmdDef: SrdRef[CmdDef], kwd: CharsPtr): SrdRef[CmdDef] {
+    function findSubCommand(cmdDef: SRef[CmdDef], kwd: CharsPtr): SRef[CmdDef] {
         def i: Int;
         for i = 0, i < cmdDef.subCmds.getLength(), ++i {
             if cmdDef.subCmds(i).kwd == kwd {
                 return cmdDef.subCmds(i);
             }
         }
-        return SrdRef[CmdDef]();
+        return SRef[CmdDef]();
     }
 }

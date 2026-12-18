@@ -17,28 +17,28 @@
 
 اشمل "ProgArg.alusus"؛
 
-عرف بـروجارج: لقب ProgArg؛
+ترجمة ar بـروجارج: ProgArg؛
 @دمج وحدة بـروجارج {
-    عرف تـعريف_الأمر: لقب CmdDef؛
+    ترجمة ar تـعريف_الأمر: CmdDef؛
     @دمج صنف تـعريف_الأمر {
-        عرف الكلمة_التعريفية: لقب kwd؛
-        عرف الوصف: لقب description؛
-        عرف الخيارات: لقب options؛
-        عرف المعطيات: لقب args؛
-        عرف عدد_المعطيات_الإلزامية: لقب numRequiredArgs؛
-        عرف الأوامر_الفرعية: لقب subCmds؛
-        عرف معالج_التنفيذ: لقب callback؛
-        عرف معالج_البدء: لقب startCallback؛
-        عرف معالج_الانتهاء: لقب endCallback؛
-        عرف جد_أمرا_فرعيا: لقب findSubCmd؛
+        ترجمة ar الكلمة_التعريفية: kwd؛
+        ترجمة ar الوصف: description؛
+        ترجمة ar الخيارات: options؛
+        ترجمة ar المعطيات: args؛
+        ترجمة ar عدد_المعطيات_الإلزامية: numRequiredArgs؛
+        ترجمة ar الأوامر_الفرعية: subCmds؛
+        ترجمة ar معالج_التنفيذ: callback؛
+        ترجمة ar معالج_البدء: startCallback؛
+        ترجمة ar معالج_الانتهاء: endCallback؛
+        ترجمة ar جد_أمرا_فرعيا: findSubCmd؛
     }
 
-    عرف تعريف_الأمر: لقب cmdDef؛
-    عرف نص_خرج: لقب i18nOut؛
-    عرف نص_دخل: لقب i18nIn؛
+    ترجمة ar تعريف_الأمر: cmdDef؛
+    ترجمة ar نص_خرج: i18nOut؛
+    ترجمة ar نص_دخل: i18nIn؛
 
-    عرف هيئ: لقب initialize؛
-    عرف هات_مسار_الترجمات: لقب getLocalizationsPath؛
-    عرف اطبع_المساعدة: لقب printHelp؛
-    عرف حلل: لقب parse؛
+    ترجمة ar هيئ: initialize؛
+    ترجمة ar هات_مسار_الترجمات: getLocalizationsPath؛
+    ترجمة ar اطبع_المساعدة: printHelp؛
+    ترجمة ar حلل: parse؛
 }

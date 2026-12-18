@@ -1,5 +1,5 @@
 import "Apm";
-Apm.importPackage("Alusus/ProgArg@0.3");
+Apm.importPackage("Alusus/ProgArg@1.0");
 
 use Srl;
 
@@ -17,7 +17,7 @@ function printOptions(options: Map[String, String]) {
     }
 }
 
-def poContent: String = Fs.readFile(String(getThisSourceDirectory[]) + Process.language + ".po");
+var poContent: String = Fs.readFile(String(getThisSourceDirectory[]) + Process.language + ".po");
 if poContent != "" ProgArg.i18nOut.add(poContent);
 poContent = Fs.readFile(String(getThisSourceDirectory[]) + Process.language + "_in.po");
 if poContent != "" ProgArg.i18nIn.add(poContent);
@@ -41,7 +41,7 @@ ProgArg.cmdDef = ProgArg.CmdDef().{
         printArgs(args);
     };
 
-    subCmds = Array[SrdRef[ProgArg.CmdDef]]({
+    subCmds = Array[SRef[ProgArg.CmdDef]]({
         ProgArg.CmdDef().{
             kwd = "cmd2";
             description = "Command 2.\nThis is description for command 2.";
@@ -84,7 +84,7 @@ ProgArg.cmdDef = ProgArg.CmdDef().{
                 printArgs(args);
             };
 
-            subCmds = Array[SrdRef[ProgArg.CmdDef]]({
+            subCmds = Array[SRef[ProgArg.CmdDef]]({
                 ProgArg.CmdDef().{
                     kwd = "cmd3.1";
                     description = "Command 3.1.\nThis is description for command 3.1.";

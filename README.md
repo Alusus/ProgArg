@@ -21,7 +21,7 @@ command structures, options, and arguments, as well as built-in localization.
 
 ```
 import "Apm";
-Apm.importPackage("Alusus/ProgArg@0.3");
+Apm.importPackage("Alusus/ProgArg@1.0");
 ```
 
 Once the library is added to the project, its definitions will be available under the `ProgArg` module.
@@ -38,14 +38,14 @@ class CmdDef {
     def description: String;
     def options: Map[String, String];
     def args: Map[String, String];
-    def numRequiredArgs: Int = -1;
-    def subCmds: Array[SrdRef[CmdDef]];
+    var numRequiredArgs: Int = -1;
+    var subCmds: Array[SRef[CmdDef]];
     def callback: closure(options: Map[String, String], args: Array[String]);
     def startCallback: closure(options: Map[String, String], args: Array[String]);
     def endCallback: closure(options: Map[String, String], args: Array[String]);
     
-    handler this_type(): SrdRef[CmdDef];
-    handler this.findSubCmd(kwd: CharsPtr): SrdRef[CmdDef];
+    handler this_type(): SRef[CmdDef];
+    handler this.findSubCmd(kwd: CharsPtr): SRef[CmdDef];
 }
 ```
 
@@ -84,7 +84,7 @@ A list of argument names and their descriptions.
 #### numRequiredArgs
 
 ```
-def numRequiredArgs: Int = -1;
+var numRequiredArgs: Int = -1;
 ```
 
 The number of required arguments. If set to `-1` (default), all arguments are considered required.
@@ -92,7 +92,7 @@ The number of required arguments. If set to `-1` (default), all arguments are co
 #### subCmds
 
 ```
-def subCmds: Array[SrdRef[CmdDef]];
+var subCmds: Array[SRef[CmdDef]];
 ```
 
 An array of subcommands defined under this command.
@@ -122,7 +122,7 @@ A closure function invoked after processing subcommands.
 #### findSubCmd
 
 ```
-handler this.findSubCmd(kwd: CharsPtr): SrdRef[CmdDef]
+handler this.findSubCmd(kwd: CharsPtr): SRef[CmdDef]
 ```
 
 Searches for a subcommand with the given keyword and returns a reference to it. Returns an empty reference if no matching subcommand is found.
@@ -161,7 +161,7 @@ instead to ship the localization files with the generated build.
 
 ```
 function printHelp(argStartIndex: Int)
-function printHelp(cmdDef: SrdRef[CmdDef], tabs: Int)
+function printHelp(cmdDef: SRef[CmdDef], tabs: Int)
 ```
 Prints the help message for a command and its subcommands. The first version infers the command to
 explain from program inputs, while the second version accepts an explicit command definition.
@@ -175,7 +175,7 @@ explain from program inputs, while the second version accepts an explicit comman
 ```
 function parse(count: Int, args: ...[CharsPtr, 1])
 function parse(argStartIndex: Int)
-function parse(cmdDef: SrdRef[CmdDef], argStartIndex: Int): Int
+function parse(cmdDef: SRef[CmdDef], argStartIndex: Int): Int
 ```
 
 Parses command-line arguments starting from the specified index and invokes the appropriate processing functions.
@@ -196,7 +196,7 @@ The first and second versions assume all arguments will be consumed and exit the
 
 ```
 import "Apm";
-Apm.importPackage("Alusus/ProgArg@0.3");
+Apm.importPackage("Alusus/ProgArg@1.0");
 
 ProgArg.initialize();
 ProgArg.cmdDef = ProgArg.CmdDef().{

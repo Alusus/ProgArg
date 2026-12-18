@@ -21,14 +21,14 @@
 
 ```
 اشمل "مـحا"؛
-مـحا.اشمل_حزمة("Alusus/ProgArg@0.3"، "بـروجارج.أسس")؛
+مـحا.اشمل_حزمة("Alusus/ProgArg@1.0"، "بـروجارج.أسس")؛
 ```
 
 <div dir=ltr>
 
 ```
 import "Apm";
-Apm.importPackage("Alusus/ProgArg@0.3");
+Apm.importPackage("Alusus/ProgArg@1.0");
 ```
 
 </div>
@@ -45,13 +45,13 @@ Apm.importPackage("Alusus/ProgArg@0.3");
 صـنف تـعريف_الأمر {
     عرف الكلمة_التعريفية: نـص؛
     عرف الوصف: نـص؛
-    عرف الخيارات: تـطبيق[نـص, نـص]؛
-    عرف المعطيات: تـطبيق[نـص, نـص]؛
-    عرف عدد_المعطيات_الإلزامية: صـحيح = -1؛
+    متغير الخيارات: مـعجم[نـص, نـص]؛
+    متغير المعطيات: مـعجم[نـص, نـص]؛
+    متغير عدد_المعطيات_الإلزامية: صـحيح = -1؛
     عرف الأوامر_الفرعية: مـصفوفة[سـندنا[تـعريف_الأمر]]؛
-    عرف معالج_التنفيذ: مغلفة(الخيارات: تـطبيق[نـص, نـص], المعطيات: مـصفوفة[نـص])؛
-    عرف معالج_البدء: مغلفة(الخيارات: تـطبيق[نـص, نـص], المعطيات: مـصفوفة[نـص])؛
-    عرف معالج_الانتهاء: مغلفة(الخيارات: تـطبيق[نـص, نـص], المعطيات: مـصفوفة[نـص])؛
+    عرف معالج_التنفيذ: مغلفة(الخيارات: مـعجم[نـص, نـص], المعطيات: مـصفوفة[نـص])؛
+    عرف معالج_البدء: مغلفة(الخيارات: مـعجم[نـص, نـص], المعطيات: مـصفوفة[نـص])؛
+    عرف معالج_الانتهاء: مغلفة(الخيارات: مـعجم[نـص, نـص], المعطيات: مـصفوفة[نـص])؛
 
     عملية هذا_الصنف(): سـندنا[تـعريف_الأمر]؛
     عملية هذا.جد_أمرا_فرعيا(الكلمة_المفتاحية: مـؤشر_محارف): سـندنا[تـعريف_الأمر]؛    
@@ -66,14 +66,14 @@ class CmdDef {
     def description: String;
     def options: Map[String, String];
     def args: Map[String, String];
-    def numRequiredArgs: Int = -1;
-    def subCmds: Array[SrdRef[CmdDef]];
+    var numRequiredArgs: Int = -1;
+    var subCmds: Array[SRef[CmdDef]];
     def callback: closure(options: Map[String, String], args: Array[String]);
     def startCallback: closure(options: Map[String, String], args: Array[String]);
     def endCallback: closure(options: Map[String, String], args: Array[String]);
     
-    handler this_type(): SrdRef[CmdDef];
-    handler this.findSubCmd(kwd: CharsPtr): SrdRef[CmdDef];
+    handler this_type(): SRef[CmdDef];
+    handler this.findSubCmd(kwd: CharsPtr): SRef[CmdDef];
 }
 ```
 
@@ -114,7 +114,7 @@ def description: String;
 #### الخيارات (options)
 
 ```
-عرف الخيارات: تـطبيق[نـص, نـص]؛
+متغير الخيارات: مـعجم[نـص, نـص]؛
 ```
 
 <div dir=ltr>
@@ -130,7 +130,7 @@ def options: Map[String, String];
 #### المعطيات (args)
 
 ```
-عرف المعطيات: تـطبيق[نـص, نـص]؛
+متغير المعطيات: مـعجم[نـص, نـص]؛
 ```
 
 <div dir=ltr>
@@ -146,13 +146,13 @@ def args: Map[String, String];
 #### عدد_المعطيات_الإلزامية (numRequiredArgs)
 
 ```
-عرف عدد_المعطيات_الإلزامية: صـحيح = -1؛
+متغير عدد_المعطيات_الإلزامية: صـحيح = -1؛
 ```
 
 <div dir=ltr>
 
 ```
-def numRequiredArgs: Int = -1;
+var numRequiredArgs: Int = -1;
 ```
 
 </div>
@@ -168,7 +168,7 @@ def numRequiredArgs: Int = -1;
 <div dir=ltr>
 
 ```
-def subCmds: Array[SrdRef[CmdDef]];
+var subCmds: Array[SRef[CmdDef]];
 ```
 
 </div>
@@ -178,7 +178,7 @@ def subCmds: Array[SrdRef[CmdDef]];
 #### معالج_التنفيذ (callback)
 
 ```
-عرف معالج_التنفيذ: مغلفة(الخيارات: تـطبيق[نـص, نـص], المعطيات: مـصفوفة[نـص])؛
+عرف معالج_التنفيذ: مغلفة(الخيارات: مـعجم[نـص, نـص], المعطيات: مـصفوفة[نـص])؛
 ```
 
 <div dir=ltr>
@@ -194,7 +194,7 @@ def callback: closure(options: Map[String, String], args: Array[String]);
 #### معالج_البدء (startCallback)
 
 ```
-عرف معالج_البدء: مغلفة(الخيارات: تـطبيق[نـص, نـص], المعطيات: مـصفوفة[نـص])؛
+عرف معالج_البدء: مغلفة(الخيارات: مـعجم[نـص, نـص], المعطيات: مـصفوفة[نـص])؛
 ```
 
 <div dir=ltr>
@@ -210,7 +210,7 @@ def startCallback: closure(options: Map[String, String], args: Array[String]);
 #### معالج_الانتهاء (endCallback)
 
 ```
-عرف معالج_الانتهاء: مغلفة(الخيارات: تـطبيق[نـص, نـص], المعطيات: مـصفوفة[نـص])؛
+عرف معالج_الانتهاء: مغلفة(الخيارات: مـعجم[نـص, نـص], المعطيات: مـصفوفة[نـص])؛
 ```
 
 <div dir=ltr>
@@ -232,7 +232,7 @@ def endCallback: closure(options: Map[String, String], args: Array[String]);
 <div dir=ltr>
 
 ```
-handler this.findSubCmd(kwd: CharsPtr): SrdRef[CmdDef]
+handler this.findSubCmd(kwd: CharsPtr): SRef[CmdDef]
 ```
 
 </div>
@@ -300,7 +300,7 @@ function getLocalizationsPath(): String;
 
 ```
 function printHelp(argStartIndex: Int);
-function printHelp(cmdDef: SrdRef[CmdDef], tabs: Int);
+function printHelp(cmdDef: SRef[CmdDef], tabs: Int);
 ```
 
 </div>
@@ -330,7 +330,7 @@ function printHelp(cmdDef: SrdRef[CmdDef], tabs: Int);
 ```
 function parse(count: Int, args: ...[CharsPtr, 1]);
 function parse(argStartIndex: Int);
-function parse(cmdDef: SrdRef[CmdDef], argStartIndex: Int): Int;
+function parse(cmdDef: SRef[CmdDef], argStartIndex: Int): Int;
 ```
 
 </div>
@@ -367,17 +367,17 @@ function parse(cmdDef: SrdRef[CmdDef], argStartIndex: Int): Int;
 
 ```
 اشمل "مـحا"؛
-مـحا.اشمل_حزمة("Alusus/ProgArg@0.3"، "بـروجارج.أسس")؛
+مـحا.اشمل_حزمة("Alusus/ProgArg@1.0"، "بـروجارج.أسس")؛
 
 بـروجارج.هيئ()؛
 بـروجارج.تعريف_الأمر = بـروجارج.تـعريف_الأمر().{
-    المعطيات = تـطبيق[نـص, نـص]()
+    المعطيات = مـعجم[نـص, نـص]()
         .حدد(نـص("معطى1"), نـص("شرح المعطى 1."))
         .حدد(نـص("معطى2"), نـص("nشرح المعطى 2."))؛
-    الخيارات = تـطبيق[نـص, نـص]()
+    الخيارات = مـعجم[نـص, نـص]()
         .حدد(نـص("خيار1"), نـص("شرح الخيار 1."))
         .حدد(نـص("خيار2"), نـص("شرح الخيار 2."))؛
-    معالج_التنفيذ = مغلفة (الخيارات: تـطبيق[نـص, نـص], المعطيات: مـصفوفة[نـص]) {
+    معالج_التنفيذ = مغلفة (الخيارات: مـعجم[نـص, نـص], المعطيات: مـصفوفة[نـص]) {
         // معالجة المعطيات والخيارات هنا.
     }؛
 }
@@ -391,7 +391,7 @@ function parse(cmdDef: SrdRef[CmdDef], argStartIndex: Int): Int;
 
 ```
 import "Apm";
-Apm.importPackage("Alusus/ProgArg@0.3");
+Apm.importPackage("Alusus/ProgArg@1.0");
 
 ProgArg.initialize();
 ProgArg.cmdDef = ProgArg.CmdDef().{
